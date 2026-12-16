@@ -3,6 +3,7 @@
   "short_name": "MIDI-Player",
   "description": "MIDI-Player mit Text und Akkorden für Alleinunterhalter",
   "lang": "de",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

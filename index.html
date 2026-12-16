@@ -233,6 +233,8 @@ dialog h3{font-size:15px;color:var(--dim);margin:18px 0 6px}
 #sftxt{font-size:14px;color:var(--dim);margin:10px 0 22px;min-height:1.4em}
 #start{width:100%;min-height:64px;font:700 22px var(--tf);background:var(--sung);color:#08261e;border-radius:16px}
 #start:disabled{opacity:.4}
+.offst{font-size:14px;color:var(--dim);margin-top:16px}
+.offst.ok{color:var(--sung);font-weight:700}
 </style>
 <dialog id="dlg-pl"><div class="hd"><h2>Genre</h2><button class="danger" id="pl-del">Löschen</button><button class="ok" id="pl-save">Fertig</button><button class="ic" id="pl-x" aria-label="Schließen">✕</button></div><div class="body"></div></dialog>
 <dialog id="dlg-set"><div class="hd"><h2>Einstellungen</h2><button class="ic" id="set-x" aria-label="Schließen">✕</button></div><div class="body"></div></dialog>
@@ -249,6 +251,7 @@ dialog h3{font-size:15px;color:var(--dim);margin:18px 0 6px}
   <div id="sfwrap"><div id="sfbar"></div></div>
   <div id="sftxt">Klänge werden geladen …</div>
   <button id="start" disabled>Bitte warten …</button>
+  <p class="offst"></p>
 </div></div>
 
 <script src="app.js"></script>
