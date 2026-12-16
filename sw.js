@@ -1,5 +1,5 @@
 // Offline-Speicher für den MIDI-Player
-const V = "midi-v6";
+const V = "midi-v7";
 const SF = "buehne-sf";
 const CORE = ["./", "index.html", "app.js", "spessasynth_processor.min.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png",
   "fonts/atkinson-hyperlegible-latin-400-normal.woff2", "fonts/atkinson-hyperlegible-latin-700-normal.woff2",

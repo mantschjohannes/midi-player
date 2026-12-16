@@ -125,7 +125,7 @@ svg{width:26px;height:26px;fill:currentColor}
       <ol>
         <li>Rechts unter <b>Lieder</b> auf <b>Importieren</b> tippen und die MIDI-Dateien aus der Dateien-App wählen.</li>
         <li>Mit <b>▶</b> neben einem Lied startet es sofort.</li>
-        <li>Unter <b>Genres</b> Lieder antippen zum Markieren, dann <b>Als Nächstes spielen</b>. Sie kommen direkt nach dem laufenden Lied.</li>
+        <li>Unter <b>Ordner</b> Lieder antippen zum Markieren. Dann <b>Ersetzen</b> (neue Warteschlange nach dem laufenden Lied) oder <b>Hinzufügen</b> (hinten anhängen).</li>
         <li><b>↺ Refrain</b> wiederholt den Refrain: Er läuft zu Ende und kommt dann noch einmal. Mehrmals tippen = mehrmals.</li>
         <li>Unten die Instrumente antippen (an/aus) oder mit dem Regler leiser machen. Das merkt sich der Player pro Lied.</li>
       </ol>
@@ -186,18 +186,23 @@ label.btn{display:grid;place-items:center;background:var(--sung);color:#08261e;f
 .plhead .ic{background:rgb(0 0 0/.15);color:#111}
 .plbtns{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
 .plbtns button{font-weight:700;padding:0 12px}
-#selbar{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--pan)}
+#selbar{display:flex;flex-direction:column;gap:6px;padding:8px 10px 10px;border-top:1px solid var(--line);background:var(--pan)}
 #selbar[hidden]{display:none}
-#selgo{flex:1;background:var(--sung);color:#08261e;font-weight:700;font-size:17px;min-height:56px}
+.selrow{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#selcnt{font-weight:700;padding-left:4px}
+#selgo,#seladd{flex:1;font-weight:700;font-size:17px;min-height:56px}
+#selgo{background:var(--sung);color:#08261e}
+#seladd{background:var(--pan2);border:2px solid var(--sung)}
 .libinfo{display:flex;justify-content:space-between;align-items:center;color:var(--dim);font-size:14px;padding:0 4px}
 .link{background:transparent;color:var(--sung);min-height:36px}
 @media(max-width:900px){body{grid-template-columns:minmax(0,1fr) 300px}#tabs button{font-size:12px}}
 @media(max-width:700px){body{grid-template:auto 1fr auto auto/minmax(0,1fr);grid-template-areas:"top" "main" "foot" "side"}#side{max-height:42vh;border-left:0}.mini{display:none}}
 </style>
 <aside id="side">
-  <nav id="tabs"><button data-t="q">Warteschlange</button><button data-t="pl">Genres</button><button data-t="lib">Lieder</button></nav>
+  <nav id="tabs"><button data-t="q">Warteschlange</button><button data-t="pl">Ordner</button><button data-t="lib">Lieder</button></nav>
   <div id="side-body"></div>
-  <div id="selbar" hidden><button id="selx" class="ic" aria-label="Auswahl aufheben">✕</button><button id="selgo"></button></div>
+  <div id="selbar" hidden><div class="selrow"><span id="selcnt"></span><button id="selx" class="link" aria-label="Auswahl aufheben">Auswahl aufheben</button></div>
+    <div class="selrow"><button id="seladd">+ Hinzufügen</button><button id="selgo">Ersetzen</button></div></div>
   <input type="file" id="file" multiple hidden>
   <input type="file" id="dir" multiple webkitdirectory hidden>
 </aside>
@@ -236,12 +241,12 @@ dialog h3{font-size:15px;color:var(--dim);margin:18px 0 6px}
 .offst{font-size:14px;color:var(--dim);margin-top:16px}
 .offst.ok{color:var(--sung);font-weight:700}
 </style>
-<dialog id="dlg-pl"><div class="hd"><h2>Genre</h2><button class="danger" id="pl-del">Löschen</button><button class="ok" id="pl-save">Fertig</button><button class="ic" id="pl-x" aria-label="Schließen">✕</button></div><div class="body"></div></dialog>
+<dialog id="dlg-pl"><div class="hd"><h2>Ordner</h2><button class="danger" id="pl-del">Löschen</button><button class="ok" id="pl-save">Fertig</button><button class="ic" id="pl-x" aria-label="Schließen">✕</button></div><div class="body"></div></dialog>
 <dialog id="dlg-set"><div class="hd"><h2>Einstellungen</h2><button class="ic" id="set-x" aria-label="Schließen">✕</button></div><div class="body"></div></dialog>
 <dialog id="dlg-imp"><div class="hd"><h2><span id="imp-n"></span> Lieder importiert</h2></div><div class="body">
-  <p>Als Genre speichern? Neuen Namen eingeben oder ein vorhandenes wählen – dann kommen die Lieder dazu.</p>
-  <label class="fld">Genre<input id="imp-name" list="imp-list" placeholder="z. B. Stimmung, Romantik, Schlager"></label><datalist id="imp-list"></datalist>
-  <div class="row" style="border:0;justify-content:flex-end"><button id="imp-no" class="ghost" style="padding:0 16px">Nein, danke</button><button id="imp-yes" class="ok">Als Genre speichern</button></div>
+  <p>In einem Ordner speichern? Neuen Namen eingeben oder einen vorhandenen wählen – dann kommen die Lieder dazu.</p>
+  <label class="fld">Ordner<input id="imp-name" list="imp-list" placeholder="z. B. Stimmung, Romantik, Schlager"></label><datalist id="imp-list"></datalist>
+  <div class="row" style="border:0;justify-content:flex-end"><button id="imp-no" class="ghost" style="padding:0 16px">Nein, danke</button><button id="imp-yes" class="ok">Als Ordner speichern</button></div>
 </div></dialog>
 <dialog id="dlg-ref"><div class="hd"><h2>Refrain</h2><button class="ic" id="ref-x" aria-label="Schließen">✕</button></div><div class="body"></div></dialog>
 <div id="toast" role="status"></div>
