@@ -94,7 +94,7 @@ svg{width:26px;height:26px;fill:currentColor}
 #cnow{font:700 calc(46px*var(--fs))/1 var(--cf);color:var(--chord)}
 #cnext{font:600 calc(24px*var(--fs))/1 var(--cf);color:var(--dim)}
 #cnext:not(:empty)::before{content:"→ ";}
-#lyrics{flex:1;overflow-y:auto;padding:18px 24px 0;scroll-behavior:smooth}
+#lyrics{flex:1;position:relative;overflow-y:auto;padding:18px 24px 0;scroll-behavior:smooth}
 .ln{margin:0 0 calc(14px*var(--fs));opacity:.42;transition:opacity .25s;font:700 calc(34px*var(--fs))/1.15 var(--tf)}
 .ln:not(.hc) .tk b{display:none}
 .ln.cur{opacity:1}
