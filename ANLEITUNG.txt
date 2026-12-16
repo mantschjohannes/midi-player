@@ -1,0 +1,58 @@
+MIDI-PLAYER – EINRICHTEN (einmalig, ca. 15 Minuten, am Laptop/PC)
+
+A) Kostenlos ins Netz stellen mit GitHub Pages
+1. Auf https://github.com ein kostenloses Konto anlegen und anmelden.
+2. Oben rechts auf "+" > "New repository".
+   Name: midi-player   ·   "Public" auswählen   ·   Haken bei "Add a README file"
+   > "Create repository".
+3. Im neuen Repository: "Add file" > "Upload files".
+   Den INHALT dieses entpackten Ordners (alle Dateien UND die Ordner "fonts" und "sf")
+   in das Fenster ziehen. Warten, bis alles hochgeladen ist > unten "Commit changes".
+4. Oben "Settings" > links "Pages".
+   Bei "Branch": "main" und "/ (root)" wählen > "Save".
+5. Nach 1–2 Minuten steht dort die Adresse, etwa:
+   https://DEIN-NAME.github.io/midi-player/
+
+B) Auf dem iPad
+1. Die Adresse in SAFARI öffnen.
+2. Teilen-Symbol (Quadrat mit Pfeil) > "Zum Home-Bildschirm" > "Hinzufügen".
+3. Den Player ab jetzt NUR über das neue Symbol auf dem Home-Bildschirm öffnen.
+4. Beim ersten Start werden die Klänge geladen (ca. 30 MB, WLAN empfohlen).
+5. "Lieder" > "Importieren" > MIDI-Dateien auswählen. Das ist nur einmal nötig.
+
+Danach läuft alles auch OHNE Internet.
+
+C) Lieder sortiert als Genres übernehmen
+- Am iPad: In der Dateien-App einen Ordner öffnen (z. B. "Stimmung"), "Auswählen" >
+  "Alle auswählen" > "Öffnen". Der Player fragt dann, ob die Lieder als Genre
+  gespeichert werden sollen – Namen eingeben, fertig. Für jeden Ordner wiederholen.
+- Am Laptop (Chrome/Edge): Knopf "Ordner" wählt einen ganzen Ordner samt Unterordnern.
+  Jeder Unterordner wird automatisch ein Genre mit seinem Namen.
+- Vom Laptop aufs iPad: am Laptop unter Einstellungen > Sicherung > "Speichern",
+  die Datei per iCloud/AirDrop aufs iPad und dort unter Sicherung > "Laden".
+
+D) Auf der Bühne
+- "Genres" > Genre öffnen > Lieder antippen (Zahl = Reihenfolge), auch aus mehreren
+  Genres. Unten "Als Nächstes spielen": das laufende Lied spielt zu Ende, danach
+  kommen genau die markierten Lieder. Was vorher wartete, wird ersetzt.
+- "Ganze Liste als Nächstes" nimmt das komplette Genre.
+- Unten bei den Instrumenten: Name antippen = an/aus, Regler = Lautstärke.
+  Wird pro Lied gespeichert. "Alle 100 %" setzt alles zurück.
+
+- "↺ Refrain": der Refrain läuft zu Ende und kommt dann noch einmal (mehrmals tippen =
+  mehrmals). Ist man gerade nicht im Refrain, springt der Player am nächsten Takt in den
+  letzten Refrain. Hat die Datei keine Refrain-Markierung: über "⋯" einmal Anfang und
+  Ende festlegen, der Player merkt es sich pro Lied.
+
+E) Zufällige Wiedergabe
+- Knopf mit den gekreuzten Pfeilen (neben "Weiter") schaltet Zufall an/aus.
+- "Alle Lieder abspielen" unter "Lieder" spielt alles – bei Zufall gemischt.
+- Oben steht immer, welches Lied als Nächstes kommt. "Überspringen" schiebt es
+  nach hinten und zeigt das nächste – so oft, bis das passende Lied dran ist.
+
+Tipp: Unter Einstellungen (Zahnrad) > "Sicherung" > "Speichern" ab und zu eine Sicherung
+in iCloud Drive ablegen. Mit "Laden" sind Lieder und Playlisten sofort wieder da,
+z. B. auf einem neuen iPad.
+
+Hinweis: Im Repository liegt nur der Player selbst, keine Lieder. Die MIDI-Dateien
+bleiben auf dem iPad.

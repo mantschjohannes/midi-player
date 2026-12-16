@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MIDI-Player">
+<meta name="theme-color" content="#101114">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>MIDI-Player</title>
+<style>
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-700-normal.woff2) format("woff2")}
+</style>
+<style>
+:root{color-scheme:dark;--bg:#101114;--pan:#1a1c21;--pan2:#24272e;--line:#30343d;--ink:#f3f1ec;--dim:#8d929d;--chord:#ff6a55;--sung:#6fe0c0;--acc:#ffd23f;--fs:1;
+--cf:"Barlow Semi Condensed",system-ui,sans-serif;--tf:"Atkinson Hyperlegible",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+input,select{accent-color:var(--sung)}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 var(--tf);overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+display:grid;grid-template:auto 1fr auto/minmax(0,1fr) 340px;grid-template-areas:"top top" "main side" "foot side"}
+body.noside{grid-template-columns:minmax(0,1fr) 0}
+body.noside #side{display:none}
+button,input,select,label.btn{font:inherit;color:inherit}
+button{background:var(--pan2);border:0;border-radius:12px;min-height:44px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,label.btn:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+button:active{filter:brightness(1.3)}
+svg{width:26px;height:26px;fill:currentColor}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{grid-area:top;display:flex;align-items:center;gap:14px;padding:10px 14px;background:var(--pan);border-bottom:1px solid var(--line)}
+#np{flex:1 1 0;overflow:hidden}
+#np-title{font:700 22px/1.15 var(--tf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#np-sub,#np-next{font-size:14px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#np-next{color:var(--sung)}
+.tp{display:flex;gap:8px;align-items:center}
+.tp button{width:54px;height:54px;display:grid;place-items:center}
+#shuf.on{background:var(--sung);color:#08261e}
+#play{width:72px;height:72px;border-radius:50%;background:var(--sung);color:#08261e}
+#play svg{width:34px;height:34px}
+.mini{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--dim)}
+.mini div{display:flex;align-items:center;gap:4px}
+.mini button{width:44px;font:700 20px var(--tf)}
+.mini output{min-width:52px;text-align:center;font:700 17px var(--tf);color:var(--ink)}
+#setbtn,#sidebtn{width:48px;display:grid;place-items:center}
+@media(max-width:900px){.mini span{display:none}#np-title{font-size:18px}}
+</style>
+<header id="top">
+  <div id="np"><div id="np-title">MIDI-Player</div><div id="np-sub"></div><div id="np-next"></div></div>
+  <div class="tp">
+    <button id="stop" aria-label="Stopp"><svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg></button>
+    <button id="play" aria-label="Abspielen"></button>
+    <button id="next" aria-label="Nächstes Lied"><svg viewBox="0 0 24 24"><path d="M5 5v14l10-7zM16 5h3v14h-3z"/></svg></button>
+    <button id="shuf" aria-label="Zufällige Reihenfolge" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M16 4h4v4l-1.5-1.5-4.2 4.2-1.4-1.4 4.2-4.2zM3 6h4.5l9.5 10.5L18.5 15 20 16.5V20h-4l1.5-1.5-1-1L6.6 8H3zM3 18v-2h3.6l3-3.3 1.4 1.4L7.5 18z"/></svg></button>
+  </div>
+  <div class="mini"><span>Tonart</span><div><button id="shdn" aria-label="Halbton tiefer">−</button><output id="shv">0</output><button id="shup" aria-label="Halbton höher">+</button></div></div>
+  <div class="mini"><span>Tempo</span><div><button id="rtdn" aria-label="Langsamer">−</button><output id="rtv">100 %</output><button id="rtup" aria-label="Schneller">+</button></div></div>
+  <button id="setbtn" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7 7 0 0 0-1.7-1L15 3h-4l-.4 2.9a7 7 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7 7 0 0 0 1.7 1L11 21h4l.4-2.9a7 7 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
+  <button id="sidebtn" aria-label="Seitenleiste ein/aus"><svg viewBox="0 0 24 24"><path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h18v2H3z"/></svg></button>
+</header>
+
+<style>
+#main{grid-area:main;position:relative;display:flex;flex-direction:column;overflow:hidden}
+#bar{height:22px;padding:8px 14px;cursor:pointer;display:flex;align-items:center;gap:10px}
+#bar div{flex:1;height:6px;border-radius:3px;background:var(--pan2);overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:var(--sung)}
+#tm{font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+#cbox{display:flex;align-items:baseline;gap:14px;padding:2px 24px 8px;border-bottom:1px solid var(--line)}
+#cbox small{font-size:13px;color:var(--dim)}
+#secname{color:var(--acc);font-weight:700}
+#refwrap{display:flex;gap:6px;margin-left:12px}
+#refbtn{padding:0 16px;font-weight:700;font-size:16px;white-space:nowrap}
+#refbtn.on{background:var(--acc);color:#111}
+.refgrid{display:grid;grid-template-columns:minmax(0,1fr) 80px;gap:10px;align-items:center;margin:12px 0}
+.refgrid button{font-weight:700;min-height:56px}
+.refgrid output{font:700 20px var(--tf);text-align:center}
+#nxwrap{margin-left:auto;display:flex;align-items:center;gap:10px;max-width:60%}
+#nx{font:700 20px/1.1 var(--tf);color:var(--sung);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#nxwrap.empty #nx{color:var(--dim)}
+#skipnx{padding:0 14px;font-weight:700;font-size:15px;flex:none}
+@media(max-width:700px){#nxwrap small{display:none}}
+#cnow{font:700 calc(46px*var(--fs))/1 var(--cf);color:var(--chord)}
+#cnext{font:600 calc(24px*var(--fs))/1 var(--cf);color:var(--dim)}
+#cnext:not(:empty)::before{content:"→ ";}
+#lyrics{flex:1;overflow-y:auto;padding:18px 24px 0;scroll-behavior:smooth}
+.ln{margin:0 0 calc(14px*var(--fs));opacity:.42;transition:opacity .25s;font:700 calc(34px*var(--fs))/1.15 var(--tf)}
+.ln:not(.hc) .tk b{display:none}
+.ln.cur{opacity:1}
+.ln.cur ~ .ln{opacity:.75}
+.ln.cur ~ .ln ~ .ln ~ .ln{opacity:.42}
+.w{display:inline-block;white-space:nowrap}
+.tk{display:inline-flex;flex-direction:column;vertical-align:bottom}
+.tk b{font:700 calc(28px*var(--fs))/1.05 var(--cf);color:var(--chord);min-height:calc(30px*var(--fs));padding-right:.35em;white-space:nowrap}
+.tk span{white-space:pre}
+.tk.done span{color:var(--sung)}
+.tk.now span{color:var(--acc)}
+.tk.only span{width:1.2em}
+.tk.dash span{color:var(--dim);font-weight:400}
+.tail{height:60vh}
+.empty,#welcome{color:var(--dim);font-size:18px;max-width:40em}
+#welcome h1{font:700 38px/1.05 var(--tf);color:var(--ink);margin:0 0 10px}
+#welcome ol{padding-left:1.2em}
+#welcome b{color:var(--ink)}
+</style>
+<main id="main">
+  <div id="bar" role="slider" aria-label="Position im Lied"><div><i></i></div><span id="tm">0:00 / 0:00</span></div>
+  <div id="cbox" aria-live="off"><small>Akkord<br><span id="secname"></span></small><span id="cnow">–</span><span id="cnext"></span>
+    <span id="refwrap"><button id="refbtn">↺ Refrain</button><button id="refx" class="ic" hidden aria-label="Wiederholung abbrechen">✕</button><button id="refset" class="ic" aria-label="Refrain festlegen">⋯</button></span>
+    <span id="nxwrap"><small>Als Nächstes</small><b id="nx">–</b><button id="skipnx">Überspringen</button></span></div>
+  <div id="lyrics">
+    <div id="welcome">
+      <h1>Text oben, Akkorde drüber.</h1>
+      <ol>
+        <li>Rechts unter <b>Lieder</b> auf <b>Importieren</b> tippen und die MIDI-Dateien aus der Dateien-App wählen.</li>
+        <li>Mit <b>▶</b> neben einem Lied startet es sofort.</li>
+        <li>Unter <b>Genres</b> Lieder antippen zum Markieren, dann <b>Als Nächstes spielen</b>. Sie kommen direkt nach dem laufenden Lied.</li>
+        <li><b>↺ Refrain</b> wiederholt den Refrain: Er läuft zu Ende und kommt dann noch einmal. Mehrmals tippen = mehrmals.</li>
+        <li>Unten die Instrumente antippen (an/aus) oder mit dem Regler leiser machen. Das merkt sich der Player pro Lied.</li>
+      </ol>
+    </div>
+  </div>
+</main>
+
+<style>
+#foot{grid-area:foot;display:flex;gap:8px;align-items:stretch;padding:10px 14px;background:var(--pan);border-top:1px solid var(--line);overflow-x:auto}
+#chans{display:flex;gap:8px}
+.chn{flex:none;width:128px;display:flex;flex-direction:column;gap:2px;background:#21453a;border-radius:12px;padding:4px 8px 6px}
+.chn button{background:transparent;min-height:40px;text-align:left;padding:2px 2px;display:flex;flex-direction:column;justify-content:center;font-weight:700;font-size:15px;line-height:1.15;color:#d8fff2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chn small{font-weight:400;font-size:12px;opacity:.75}
+.chn input{width:100%;height:28px;margin:0}
+.chn.off{background:var(--pan2)}
+.chn.off button{color:var(--dim);text-decoration:line-through}
+.chn.off input{opacity:.35}
+#chall{padding:0 14px;white-space:nowrap;flex:none}
+</style>
+<footer id="foot"><button id="chall">Alle an</button><div id="chans"></div></footer>
+
+<style>
+#side{grid-area:side;background:var(--pan);border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+#tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px}
+#tabs button{font-weight:700;font-size:14px;padding:0 4px;background:transparent;color:var(--dim)}
+#tabs button.on{background:var(--pan2);color:var(--ink)}
+#side-body{flex:1;overflow-y:auto;padding:0 10px 16px}
+.hint{color:var(--dim);font-size:14px;margin:6px 4px 12px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding:3px 0}
+.list .nm{flex:1;text-align:left;background:transparent;padding:6px 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
+.list .nm em{color:var(--dim);font-size:13px;font-style:normal}
+.list span.nm{display:block}
+.ic{width:44px;flex:none;font-size:20px}
+.ic.red{background:#4a1d1d}
+.cur-row{background:var(--pan2);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.cur-row small{display:block;color:var(--sung);font-size:12px}
+.wide{width:100%;margin-top:12px;font-weight:700}
+.ghost{background:transparent;border:1px solid var(--line)}
+.pls{display:grid;gap:10px}
+.pl{display:flex;gap:6px}
+.pl-main{flex:1;min-height:76px;background:var(--c);color:#111;text-align:left;padding:10px 16px;border-radius:14px}
+.pl-main b{display:block;font-size:22px}
+.pl-main small{font-size:13px;opacity:.75}
+.pl-ic{width:52px;font-size:22px;border-radius:14px}
+.libtop{display:flex;gap:8px;margin-bottom:6px}
+.libtop input,#pick-q,.fld input{flex:1;font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);min-height:44px}
+label.btn{display:grid;place-items:center;background:var(--sung);color:#08261e;font-weight:700;border-radius:12px;padding:0 14px;cursor:pointer}
+.allbtn{margin:4px 0 8px}
+.mk{display:flex;align-items:center;gap:10px}
+.mk .t{overflow:hidden;text-overflow:ellipsis}
+.ck{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font:700 15px var(--tf)}
+.list li.sel{background:rgb(111 224 192/.12)}
+.list li.sel .ck{background:var(--sung);border-color:var(--sung);color:#08261e}
+.list li.playing .t{color:var(--acc)}
+.plhead{display:flex;align-items:center;gap:8px;background:var(--c);color:#111;border-radius:14px;padding:6px;margin-bottom:8px}
+.plhead b{flex:1;font-size:21px}
+.plhead .ic{background:rgb(0 0 0/.15);color:#111}
+.plbtns{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.plbtns button{font-weight:700;padding:0 12px}
+#selbar{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--pan)}
+#selbar[hidden]{display:none}
+#selgo{flex:1;background:var(--sung);color:#08261e;font-weight:700;font-size:17px;min-height:56px}
+.libinfo{display:flex;justify-content:space-between;align-items:center;color:var(--dim);font-size:14px;padding:0 4px}
+.link{background:transparent;color:var(--sung);min-height:36px}
+@media(max-width:900px){body{grid-template-columns:minmax(0,1fr) 300px}#tabs button{font-size:12px}}
+@media(max-width:700px){body{grid-template:auto 1fr auto auto/minmax(0,1fr);grid-template-areas:"top" "main" "foot" "side"}#side{max-height:42vh;border-left:0}.mini{display:none}}
+</style>
+<aside id="side">
+  <nav id="tabs"><button data-t="q">Warteschlange</button><button data-t="pl">Genres</button><button data-t="lib">Lieder</button></nav>
+  <div id="side-body"></div>
+  <div id="selbar" hidden><button id="selx" class="ic" aria-label="Auswahl aufheben">✕</button><button id="selgo"></button></div>
+  <input type="file" id="file" multiple hidden>
+  <input type="file" id="dir" multiple webkitdirectory hidden>
+</aside>
+
+<style>
+dialog{background:var(--pan);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:0;width:min(560px,94vw);max-height:88vh}
+dialog::backdrop{background:rgb(0 0 0/.6)}
+dialog .hd{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+dialog .hd h2{flex:1;margin:0;font-size:20px}
+dialog .body{padding:12px 16px 18px;overflow-y:auto;max-height:calc(88vh - 70px)}
+dialog h3{font-size:15px;color:var(--dim);margin:18px 0 6px}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--dim)}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sw button{width:44px;height:44px;border-radius:50%;background:var(--c);border:3px solid transparent}
+.sw button.on{border-color:var(--ink)}
+.pick .nm.in{color:var(--sung)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:16px;min-height:44px}
+.row input[type=range]{width:50%}
+.row input[type=checkbox]{width:26px;height:26px}
+.bk{display:flex;gap:8px}.bk button,.bk label{padding:0 14px;min-height:44px}
+.danger{background:#4a1d1d;padding:0 14px}
+.ok{background:var(--sung);color:#08261e;font-weight:700;padding:0 18px}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;pointer-events:none;transition:.25s;z-index:20;background:var(--ink);color:#111;border-radius:14px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;font-weight:700;max-width:92vw}
+#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast button{background:#111;color:var(--ink);padding:0 14px}
+#splash{position:fixed;inset:0;z-index:30;background:var(--bg);display:grid;place-items:center;padding:24px}
+#splash div{max-width:460px;width:100%;text-align:center}
+#splash h1{font:700 44px/1.05 var(--tf);margin:0 0 8px}
+#splash p{color:var(--dim);margin:0 0 24px}
+#sfwrap{height:8px;background:var(--pan2);border-radius:4px;overflow:hidden}
+#sfbar{height:100%;width:0;background:var(--sung);transition:width .2s}
+#sftxt{font-size:14px;color:var(--dim);margin:10px 0 22px;min-height:1.4em}
+#start{width:100%;min-height:64px;font:700 22px var(--tf);background:var(--sung);color:#08261e;border-radius:16px}
+#start:disabled{opacity:.4}
+</style>
+<dialog id="dlg-pl"><div class="hd"><h2>Genre</h2><button class="danger" id="pl-del">Löschen</button><button class="ok" id="pl-save">Fertig</button><button class="ic" id="pl-x" aria-label="Schließen">✕</button></div><div class="body"></div></dialog>
+<dialog id="dlg-set"><div class="hd"><h2>Einstellungen</h2><button class="ic" id="set-x" aria-label="Schließen">✕</button></div><div class="body"></div></dialog>
+<dialog id="dlg-imp"><div class="hd"><h2><span id="imp-n"></span> Lieder importiert</h2></div><div class="body">
+  <p>Als Genre speichern? Neuen Namen eingeben oder ein vorhandenes wählen – dann kommen die Lieder dazu.</p>
+  <label class="fld">Genre<input id="imp-name" list="imp-list" placeholder="z. B. Stimmung, Romantik, Schlager"></label><datalist id="imp-list"></datalist>
+  <div class="row" style="border:0;justify-content:flex-end"><button id="imp-no" class="ghost" style="padding:0 16px">Nein, danke</button><button id="imp-yes" class="ok">Als Genre speichern</button></div>
+</div></dialog>
+<dialog id="dlg-ref"><div class="hd"><h2>Refrain</h2><button class="ic" id="ref-x" aria-label="Schließen">✕</button></div><div class="body"></div></dialog>
+<div id="toast" role="status"></div>
+<div id="splash"><div>
+  <h1>MIDI-Player</h1>
+  <p>MIDI mit Text und Akkorden</p>
+  <div id="sfwrap"><div id="sfbar"></div></div>
+  <div id="sftxt">Klänge werden geladen …</div>
+  <button id="start" disabled>Bitte warten …</button>
+</div></div>
+
+<script src="app.js"></script>
+</body>
+</html>
