@@ -105,6 +105,8 @@ svg{width:26px;height:26px;fill:currentColor}
 .tk b{font:700 calc(28px*var(--fs))/1.05 var(--cf);color:var(--chord);min-height:calc(30px*var(--fs));padding-right:.35em;white-space:nowrap}
 .tk span{white-space:pre}
 .tk.done span{color:var(--sung)}
+.tk b.cur{align-self:flex-start;background:var(--acc);color:#111;border-radius:6px;padding:0 .25em;margin:0 .1em 0 -.25em}
+.ln:has(b.cur){opacity:1}
 .tk.now span{color:var(--acc)}
 .tk.only span{width:1.2em}
 .tk.dash span{color:var(--dim);font-weight:400}
@@ -176,6 +178,18 @@ svg{width:26px;height:26px;fill:currentColor}
 .libtop input,#pick-q,.fld input{flex:1;font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);min-height:44px}
 label.btn{display:grid;place-items:center;background:var(--sung);color:#08261e;font-weight:700;border-radius:12px;padding:0 14px;cursor:pointer}
 .allbtn{margin:4px 0 8px}
+.sorts{display:flex;gap:4px}
+.sorts button{min-height:36px;padding:0 10px;font-size:14px;font-weight:700;background:transparent;color:var(--dim)}
+.sorts button.on{background:var(--pan2);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:0 14px;font-weight:700;border:2px solid var(--c);background:transparent}
+.chip.on{background:var(--c);color:#111}
+.chip.on::before{content:"✓ "}
+.note{background:var(--pan2);border-left:4px solid var(--acc);padding:8px 12px;border-radius:8px}
+.btns3,.btns2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.btns2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.btns3 button,.btns2 button{font-weight:700;padding:0 8px}
+.btns2 button:disabled{opacity:.4}
 .mk{display:flex;align-items:center;gap:10px}
 .mk .t{overflow:hidden;text-overflow:ellipsis}
 .ck{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font:700 15px var(--tf)}
@@ -244,11 +258,8 @@ dialog h3{font-size:15px;color:var(--dim);margin:18px 0 6px}
 </style>
 <dialog id="dlg-pl"><div class="hd"><h2>Ordner</h2><button class="danger" id="pl-del">Löschen</button><button class="ok" id="pl-save">Fertig</button><button class="ic" id="pl-x" aria-label="Schließen">✕</button></div><div class="body"></div></dialog>
 <dialog id="dlg-set"><div class="hd"><h2>Einstellungen</h2><button class="ic" id="set-x" aria-label="Schließen">✕</button></div><div class="body"></div></dialog>
-<dialog id="dlg-imp"><div class="hd"><h2><span id="imp-n"></span> Lieder importiert</h2></div><div class="body">
-  <p>In einem Ordner speichern? Neuen Namen eingeben oder einen vorhandenen wählen – dann kommen die Lieder dazu.</p>
-  <label class="fld">Ordner<input id="imp-name" list="imp-list" placeholder="z. B. Stimmung, Romantik, Schlager"></label><datalist id="imp-list"></datalist>
-  <div class="row" style="border:0;justify-content:flex-end"><button id="imp-no" class="ghost" style="padding:0 16px">Nein, danke</button><button id="imp-yes" class="ok">Als Ordner speichern</button></div>
-</div></dialog>
+<dialog id="dlg-imp"><div class="hd"><h2 id="imp-h"></h2></div><div class="body"></div></dialog>
+<dialog id="dlg-song"><div class="hd"><h2>Lied bearbeiten</h2><button class="ok" id="so-save">Fertig</button><button class="ic" id="so-x" aria-label="Schließen">✕</button></div><div class="body"></div></dialog>
 <dialog id="dlg-ref"><div class="hd"><h2>Refrain</h2><button class="ic" id="ref-x" aria-label="Schließen">✕</button></div><div class="body"></div></dialog>
 <div id="toast" role="status"></div>
 <div id="splash"><div>
