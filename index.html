@@ -95,7 +95,7 @@ svg{width:26px;height:26px;fill:currentColor}
 #cnext{font:600 calc(24px*var(--fs))/1 var(--cf);color:var(--dim)}
 #cnext:not(:empty)::before{content:"→ ";}
 #lyrics{flex:1;position:relative;overflow-y:auto;padding:18px 24px 0;scroll-behavior:smooth}
-.ln{margin:0 0 calc(14px*var(--fs));opacity:.42;transition:opacity .25s;font:700 calc(34px*var(--fs))/1.15 var(--tf);letter-spacing:var(--ls,0);word-spacing:var(--ws,0)}
+.ln{margin:0 0 calc(14px*var(--fs));opacity:.42;transition:opacity .25s;font:700 calc(34px*var(--fs))/1.15 var(--lf,var(--tf));letter-spacing:var(--ls,0);word-spacing:var(--ws,0)}
 .ln:not(.hc) .tk b{display:none}
 .ln.cur{opacity:1}
 .ln.cur ~ .ln{opacity:.75}
