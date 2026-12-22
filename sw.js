@@ -1,8 +1,9 @@
 // Offline-Speicher für den MIDI-Player
-const V = "midi-v12";
+const V = "midi-v13";
 const SF = "buehne-sf";
 const CORE = ["./", "index.html", "app.js", "spessasynth_processor.min.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png",
   "fonts/atkinson-hyperlegible-latin-400-normal.woff2", "fonts/atkinson-hyperlegible-latin-700-normal.woff2",
+  "fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2", "fonts/barlow-semi-condensed-latin-300-normal.woff2", "fonts/barlow-semi-condensed-latin-400-normal.woff2", "fonts/barlow-semi-condensed-latin-500-normal.woff2",
   "fonts/barlow-semi-condensed-latin-600-normal.woff2", "fonts/barlow-semi-condensed-latin-700-normal.woff2"];
 
 // Safari mag keine umgeleiteten Antworten aus dem Speicher: sauber neu verpacken

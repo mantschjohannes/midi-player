@@ -15,6 +15,10 @@
 <style>
 @font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"AHN";font-weight:200 800;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:300;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:400;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:500;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-semi-condensed-latin-700-normal.woff2) format("woff2")}
 </style>
@@ -95,7 +99,7 @@ svg{width:26px;height:26px;fill:currentColor}
 #cnext{font:600 calc(24px*var(--fs))/1 var(--cf);color:var(--dim)}
 #cnext:not(:empty)::before{content:"→ ";}
 #lyrics{flex:1;position:relative;overflow-y:auto;padding:18px 24px 0;scroll-behavior:smooth}
-.ln{margin:0 0 calc(14px*var(--fs));opacity:.42;transition:opacity .25s;font:700 calc(34px*var(--fs))/1.15 var(--lf,var(--tf));letter-spacing:var(--ls,0);word-spacing:var(--ws,0)}
+.ln{margin:0 0 calc(14px*var(--fs));opacity:.42;transition:opacity .25s;font:var(--fw,700) calc(34px*var(--fs))/1.15 var(--lf,var(--tf));letter-spacing:var(--ls,0);word-spacing:var(--ws,0)}
 .ln:not(.hc) .tk b{display:none}
 .ln.cur{opacity:1}
 .ln.cur ~ .ln{opacity:.75}
